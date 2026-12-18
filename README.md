@@ -77,6 +77,18 @@ cordova plugin for push SDK
   --variable ENGAGELAB_PRIVATES_PROCESS=:your_process
   ```
   
+### Android SDK repository
+
+SDK 5.5.5 and later is distributed through the EngageLab Maven repository. The plugin adds this repository to its Gradle configuration. If the host project manages repositories in `settings.gradle` or `repositories.gradle`, include:
+
+```groovy
+maven { url 'https://maven.engagelab.com/nexus/content/repositories/releases/' }
+```
+
+For Xiaomi, Meizu and OPPO, existing plugin install variables remain supported. Call the plugin [setThirdConfig](doc/api.md#setthirdconfig) before SDK initialization to configure vendor channels in JavaScript.
+
+The iOS plugin embeds the official 5.5.3 XCFramework and requires no CocoaPods SDK dependency.
+
 ### Note（android）
 - goole Manufacturer : 
   - If necessary, manually copy the google-services.json file to the project's `app` folder. If it does not exist, do not process it.

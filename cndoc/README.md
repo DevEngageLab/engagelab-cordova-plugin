@@ -71,6 +71,18 @@ cordova plugin for push SDK
   --variable ENGAGELAB_PRIVATES_PROCESS=:your_process
   ```
   
+### Android SDK 仓库
+
+SDK 5.5.5 及以后通过 EngageLab Maven 仓库提供。插件已在 Gradle 配置中添加该仓库。如果宿主项目在 `settings.gradle` 或 `repositories.gradle` 中统一管理仓库，请添加：
+
+```groovy
+maven { url 'https://maven.engagelab.com/nexus/content/repositories/releases/' }
+```
+
+小米、魅族及 OPPO 继续支持现有插件安装参数。也可以在 SDK 初始化前通过插件的 [setThirdConfig](api.md#setthirdconfig) 接口配置厂商通道。
+
+iOS 插件内置官方 5.5.3 XCFramework，无需通过 CocoaPods 下载 SDK。
+
 ### 特殊处理（android）
 - goole厂商 : 
   - 如果需要，手动复制google-services.json文件到项目app下，如果没有可不处理.

@@ -3,7 +3,7 @@
         xmlns:android="http://schemas.android.com/apk/res/android"
         xmlns:tools="http://schemas.android.com/tools"
         id="mt-push-engagelab-plugin"
-        version="1.0.16">
+        version="1.0.17">
     <name>MTPushEngagelab</name>
 
 
@@ -215,8 +215,9 @@
         <header-file src="src/ios/AppDelegate+MTPush.h"/>
         <source-file src="src/ios/AppDelegate+MTPush.m"/>
 
-        <source-file src="src/ios/lib/mtpush-ios-5.4.4.xcframework" framework="true" />
+        <source-file src="src/ios/lib/mtpush-ios-5.5.3.xcframework" framework="true" />
         <resource-file src="src/ios/MTPushConfig.plist" />
+        <resource-file src="src/ios/lib/MTPushPrivacy.bundle" />
 
         <framework src="CFNetwork.framework" weak="true" />
         <framework src="CoreFoundation.framework" weak="true" />

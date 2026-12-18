@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.17] - 2026-12-18
+
+### Changed
+- Android SDK 及全部厂商插件升级至 5.5.5，依赖改用 EngageLab Maven 仓库。
+- iOS SDK 升级至 5.5.3，继续随插件集成官方 XCFramework。
+- 新增 Android `setThirdConfig(thirdConfig)`，支持 SDK 初始化前通过代码配置小米、魅族和 OPPO 厂商通道。
+- 同步原生 SDK 的已知问题修复。
+
 ## [1.0.16] - 2026-10-27
 
 ### Changed

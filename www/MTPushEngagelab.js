@@ -436,6 +436,24 @@ MTPushEngagelab.prototype.setTcpSSLIos = function (enable) {
 }
 
 /**
+ * Configure Android vendor channels before init. The completion callback
+ * confirms the configuration call, not vendor registration.
+ */
+MTPushEngagelab.prototype.setThirdConfig = function (thirdConfig, successCallback, errorCallback) {
+    if (cordova.platformId !== "android") {
+        if (typeof successCallback === "function") {
+            successCallback();
+        }
+        return;
+    }
+    if (!thirdConfig || typeof thirdConfig !== "object" || Array.isArray(thirdConfig)) {
+        (errorCallback || this.errorCallback)("thirdConfig must be an object");
+        return;
+    }
+    this.callNative("setThirdConfig", [thirdConfig], successCallback, errorCallback);
+};
+
+/**
  * 设置数据采集控制
  *
  * @param control 采集控制对象，包含gaid等参数

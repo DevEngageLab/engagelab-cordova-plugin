@@ -2,6 +2,7 @@ package com.engagelab.push;
 
 import android.app.Activity;
 import android.content.Context;
+import android.os.Bundle;
 import android.util.Log;
 
 import com.engagelab.privates.core.api.MTCorePrivatesApi;
@@ -114,8 +115,13 @@ public class MTPushEngagelab extends CordovaPlugin {
     @Override
     public boolean execute(String action, JSONArray data, CallbackContext callbackContext) throws JSONException {
         MTPushEngagelab.logD(TAG, "execute action:" + action);
-        MTPushEngagelab.logD(TAG, "execute data:" + data);
         String name = data.getString(0);
+        if ("setThirdConfig".equals(name)) {
+            // Apply the configuration before a following init action can enter the thread pool.
+            setThirdConfig(data.getJSONArray(1), callbackContext);
+            return true;
+        }
+        MTPushEngagelab.logD(TAG, "execute data:" + data);
         if ("configDebugMode".equals(name)) {
             JSONArray myData = data.getJSONArray(1);
             DEBUG = myData.getBoolean(0);
@@ -954,6 +960,28 @@ public class MTPushEngagelab extends CordovaPlugin {
 
     public static void logW(String tag, String msg) {
         Log.w(tag, msg);
+    }
+
+    /**
+     * Configure vendor credentials before SDK initialization.
+     */
+    void setThirdConfig(JSONArray data, CallbackContext callbackContext) {
+        JSONObject config = data.optJSONObject(0);
+        if (config == null) {
+            callbackContext.error("thirdConfig must be an object");
+            return;
+        }
+        String[] keys = {"XIAOMI_APPID", "XIAOMI_APPKEY", "MEIZU_APPID", "MEIZU_APPKEY",
+                "OPPO_APPID", "OPPO_APPKEY", "OPPO_APPSECRET"};
+        Bundle thirdConfig = new Bundle();
+        for (String key : keys) {
+            Object value = config.opt(key);
+            if (value instanceof String) {
+                thirdConfig.putString(key, (String) value);
+            }
+        }
+        MTPushPrivatesApi.setThirdConfig(thirdConfig);
+        callbackContext.success();
     }
 
     /**

@@ -42,9 +42,30 @@
 
         var initiateUI = function() {
           try {
-            window.cordova.plugins.MTPushEngagelab.configDebugMode(true);
-            window.cordova.plugins.MTPushEngagelab.init();
-            window.setTimeout(getRegistrationID, 1000);
+            var push = window.cordova.plugins.MTPushEngagelab;
+            push.configDebugMode(true);
+            var startPush = function () {
+              push.init();
+              window.setTimeout(getRegistrationID, 1000);
+            };
+            if (cordova.platformId === "android") {
+              // Fill in only the vendor groups your application uses.
+              // An empty object retains the vendor settings from AndroidManifest.xml.
+              var thirdConfig = {
+                // XIAOMI_APPID: "MI-your-xiaomi-app-id",
+                // XIAOMI_APPKEY: "MI-your-xiaomi-app-key",
+                // MEIZU_APPID: "MZ-your-meizu-app-id",
+                // MEIZU_APPKEY: "MZ-your-meizu-app-key",
+                // OPPO_APPID: "OP-your-oppo-app-id",
+                // OPPO_APPKEY: "OP-your-oppo-app-key",
+                // OPPO_APPSECRET: "OP-your-oppo-app-secret"
+              };
+              push.setThirdConfig(thirdConfig, startPush, function () {
+                console.error("Could not configure Android vendor channels");
+              });
+            } else {
+              startPush();
+            }
           } catch (exception) {
             console.log(exception);
           }

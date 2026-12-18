@@ -183,3 +183,28 @@ window.cordova.plugins.MTPushEngagelab.requestVivoSubscribeChannelAndroid(
   error => console.error(error)
 );
 ```
+
+### setThirdConfig
+
+**仅 Android 支持。** 每次应用启动时在 `init()` 之前调用 `setThirdConfig(thirdConfig, successCallback, errorCallback)`。iOS 调用无操作。成功回调可选，表示配置调用已完成，厂商注册结果由原有回调返回。
+
+| 厂商 | 可选对象参数键 | 参数值前缀 |
+| --- | --- | --- |
+| 小米 | `XIAOMI_APPID`、`XIAOMI_APPKEY` | `MI-` |
+| 魅族 | `MEIZU_APPID`、`MEIZU_APPKEY` | `MZ-` |
+| OPPO | `OPPO_APPID`、`OPPO_APPKEY`、`OPPO_APPSECRET` | `OP-` |
+
+只填写实际接入的厂商，每组提供完整、非空、带前缀的字符串。SDK 优先使用完整且格式正确的代码参数，否则整组回退到该厂商在 `AndroidManifest.xml` 中的配置（由插件安装参数生成）。各厂商独立判断，空对象使用全部清单参数。如果宿主原生代码也负责初始化，请确保配置在原生 SDK 初始化之前完成。
+
+```javascript
+const push = window.cordova.plugins.MTPushEngagelab;
+push.setThirdConfig({
+  XIAOMI_APPID: "MI-your-xiaomi-app-id",
+  XIAOMI_APPKEY: "MI-your-xiaomi-app-key",
+  MEIZU_APPID: "MZ-your-meizu-app-id",
+  MEIZU_APPKEY: "MZ-your-meizu-app-key",
+  OPPO_APPID: "OP-your-oppo-app-id",
+  OPPO_APPKEY: "OP-your-oppo-app-key",
+  OPPO_APPSECRET: "OP-your-oppo-app-secret"
+}, () => push.init());
+```

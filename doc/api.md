@@ -205,6 +205,31 @@ window.cordova.plugins.MTPushEngagelab.getRegistrationId(function(rId) {
 
 ## Data Collection Control (Android only)
 
+### setThirdConfig
+
+**Android only.** Call `setThirdConfig(thirdConfig, successCallback, errorCallback)` on each application launch before `init()`. This method does nothing on iOS. The optional success callback indicates that the configuration call finished, independently of vendor registration.
+
+| Vendor | Optional object keys | Value prefix |
+| --- | --- | --- |
+| Xiaomi | `XIAOMI_APPID`, `XIAOMI_APPKEY` | `MI-` |
+| Meizu | `MEIZU_APPID`, `MEIZU_APPKEY` | `MZ-` |
+| OPPO | `OPPO_APPID`, `OPPO_APPKEY`, `OPPO_APPSECRET` | `OP-` |
+
+Provide complete groups with nonempty string values. The SDK uses a valid code-configured group first, otherwise it uses all values of that vendor from `AndroidManifest.xml` (generated from plugin variables). Vendor groups are independent. An empty object uses the manifest settings for every vendor. Configure before any native SDK initialization as well.
+
+```javascript
+const push = window.cordova.plugins.MTPushEngagelab;
+push.setThirdConfig({
+  XIAOMI_APPID: "MI-your-xiaomi-app-id",
+  XIAOMI_APPKEY: "MI-your-xiaomi-app-key",
+  MEIZU_APPID: "MZ-your-meizu-app-id",
+  MEIZU_APPKEY: "MZ-your-meizu-app-key",
+  OPPO_APPID: "OP-your-oppo-app-id",
+  OPPO_APPKEY: "OP-your-oppo-app-key",
+  OPPO_APPSECRET: "OP-your-oppo-app-secret"
+}, () => push.init());
+```
+
 ### setCollectControl
 
 Set data collection control parameters
